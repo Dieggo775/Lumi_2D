@@ -22,3 +22,7 @@
 *.pidb
 *.booproj
 *.unityproj
+
+# Versao para navegador: publicada direto na Vercel
+/[Ww]eb[Bb]uild/
+.vercel/

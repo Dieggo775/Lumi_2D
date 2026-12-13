@@ -16,9 +16,15 @@ public class MenuActions : MonoBehaviour
 
     [SerializeField] private AudioClip clickSound;
 
+    [Tooltip("Botão Sair: escondido na versão de navegador, onde não dá para fechar o jogo.")]
+    [SerializeField] private GameObject quitButton;
+
     private void Start()
     {
         Time.timeScale = 1f;
+#if UNITY_WEBGL
+        if (quitButton != null) quitButton.SetActive(false);
+#endif
         if (finalScoreText != null && GameManager.Instance != null)
             finalScoreText.text = $"Pontuação: {GameManager.Instance.Score}\nMoedas: {GameManager.Instance.Coins}";
     }

@@ -2,6 +2,8 @@
 
 Jogo de plataforma 2D feito na **Unity 6** com **C#**, para a disciplina de Game Development.
 
+### 🎮 [Jogar no navegador](https://lumi-2d-tau.vercel.app)
+
 ![Menu do jogo](Screenshots/Menu.png)
 
 ## História
@@ -85,6 +87,9 @@ Assets/
 - **Fases desenhadas em texto:** cada caractere vira um bloco ou objeto (`#` chão, `H` escada, `E` inimigo, `o` fagulha...). Isso facilita ajustar a dificuldade.
 
 ## Como executar
+
+### Jogar no navegador
+Acesse **https://lumi-2d-tau.vercel.app**, espere carregar e clique no jogo antes de usar o teclado. O botão no canto inferior direito coloca o jogo em tela cheia.
 
 ### Jogar (Windows)
 1. Baixe o `.zip` do jogo na aba **Releases** do repositório (ou no arquivo entregue).

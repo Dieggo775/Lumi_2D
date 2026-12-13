@@ -242,6 +242,31 @@ public static class LumiBuilder
             EditorApplication.Exit(1);
     }
 
+    /// <summary>Gera a versão para navegador (WebGL) em WebBuild/, pronta para a Vercel.</summary>
+    public static void BuildWebGL()
+    {
+        // Sem compressão: funciona em qualquer hospedagem estática sem configurar cabeçalhos.
+        // A Vercel já comprime os arquivos na transferência.
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
+        PlayerSettings.WebGL.decompressionFallback = false;
+        PlayerSettings.WebGL.template = "APPLICATION:Default";
+        PlayerSettings.defaultWebScreenWidth = 1280;
+        PlayerSettings.defaultWebScreenHeight = 720;
+        PlayerSettings.runInBackground = false;
+
+        var options = new BuildPlayerOptions
+        {
+            scenes = Array.ConvertAll(EditorBuildSettings.scenes, s => s.path),
+            locationPathName = "WebBuild",
+            target = BuildTarget.WebGL,
+            options = BuildOptions.None
+        };
+        var report = BuildPipeline.BuildPlayer(options);
+        Debug.Log("[Lumi] Build WebGL: " + report.summary.result + " (" + report.summary.totalErrors + " erros)");
+        if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
+            EditorApplication.Exit(1);
+    }
+
     /// <summary>Tira um print de cada fase inteira em Screenshots/ (útil para o README).</summary>
     public static void CaptureLevelPreviews()
     {
@@ -1223,7 +1248,8 @@ public static class LumiBuilder
             Label(root, "O farol da floresta se apagou e as sombras tomaram conta.\nGuie Lumi, a última centelha de luz, até o topo da torre!", 32,
                 new Vector2(0.5f, 1), new Vector2(0, -230), new Vector2(1400, 110), TextAlignmentOptions.Center, new Color(1, 1, 1, 0.85f));
             MakeButton(root, "Jogar", new Vector2(0, -180), actions.StartGame);
-            MakeButton(root, "Sair", new Vector2(0, -300), actions.QuitGame);
+            var quit = MakeButton(root, "Sair", new Vector2(0, -300), actions.QuitGame);
+            SetField(actions, "quitButton", quit.gameObject);
             Label(root, "← →  andar     Shift  correr     Espaço  pular     ↑ ↓  escalar     Esc  pausar", 28,
                 new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(1600, 50), TextAlignmentOptions.Center, new Color(1, 1, 1, 0.6f));
         }
