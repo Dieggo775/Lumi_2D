@@ -43,6 +43,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float groundCheckRadius = 0.15f;
     [SerializeField] private LayerMask groundLayer;
 
+    [Header("Queda")]
+    [Tooltip("Abaixo desta altura conta como queda, mesmo se a zona de queda falhar.")]
+    [SerializeField] private float fallLimitY = -8f;
+
     [Header("Dano")]
     [SerializeField] private float invincibilityTime = 1.5f;
     [SerializeField] private Vector2 knockbackForce = new Vector2(6f, 8f);
@@ -78,6 +82,7 @@ public class PlayerController : MonoBehaviour
     private float controlLockTimer;
     private bool controlsDisabled;
     private float defaultGravity;
+    private Vector3 levelStartPosition;
     private MovingPlatform currentPlatform;
     private Coroutine invincibilityCoroutine;
 
@@ -103,14 +108,21 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
+        // Guarda o início da fase: é para lá que volta se cair antes de pegar um checkpoint
+        levelStartPosition = transform.position;
+
         // Se houver checkpoint salvo nesta fase, começa nele.
         if (GameManager.Instance != null)
-            transform.position = GameManager.Instance.GetRespawnPoint(transform.position);
+            transform.position = GameManager.Instance.GetRespawnPoint(levelStartPosition);
     }
 
     private void Update()
     {
         if (Time.timeScale == 0f) return; // jogo pausado: ignora os comandos
+
+        // Segurança: caiu muito fundo, conta como queda
+        if (transform.position.y < fallLimitY)
+            FallDeath();
 
         ReadInput();
         CheckGround();
@@ -326,8 +338,8 @@ public class PlayerController : MonoBehaviour
     private void Respawn()
     {
         Vector3 point = GameManager.Instance != null
-            ? GameManager.Instance.GetRespawnPoint(transform.position)
-            : transform.position;
+            ? GameManager.Instance.GetRespawnPoint(levelStartPosition)
+            : levelStartPosition;
 
         transform.position = point;
         rb.SetVelocity(Vector2.zero);
