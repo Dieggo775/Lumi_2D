@@ -1,0 +1,24 @@
+# Pastas que a Unity recria sozinha (não vão para o GitHub)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+
+# Executável: entregue compactado (.zip) separado, não no repositório
+/[Bb]uild/
+/[Bb]uilds/
+
+# Arquivos de IDE
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.pidb
+*.booproj
+*.unityproj
