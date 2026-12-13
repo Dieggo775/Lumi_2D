@@ -138,18 +138,21 @@ public class GameManager : MonoBehaviour
 
     // ---------------------------------------------------------------- Fluxo de cenas
 
-    public void CompleteLevel()
+    public void CompleteLevel() => CompleteLevel(levelCompleteDelay);
+
+    /// <summary>Termina a fase e espera "delay" segundos antes de carregar a próxima.</summary>
+    public void CompleteLevel(float delay)
     {
         if (isChangingScene) return;
-        StartCoroutine(LevelCompleteRoutine());
+        StartCoroutine(LevelCompleteRoutine(delay));
     }
 
-    private IEnumerator LevelCompleteRoutine()
+    private IEnumerator LevelCompleteRoutine(float delay)
     {
         isChangingScene = true;
         DisablePlayer();
         AudioManager.Instance?.PlaySFX(levelCompleteSound);
-        yield return new WaitForSeconds(levelCompleteDelay);
+        yield return new WaitForSeconds(delay);
 
         checkpoint = null;
         int nextIndex = CurrentLevelNumber; // CurrentLevelNumber já é índice + 1

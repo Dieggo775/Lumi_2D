@@ -150,12 +150,12 @@ public static class LumiBuilder
         public Sprite lumiJump, lumiFall, lumiHurt;
         public Sprite[] shadowWalk; public Sprite shadowDie;
         public Sprite[] batFly;
-        public Sprite ladder, spike, coin, gem, heart, flagOff, flagOn, beacon, platform, star, white;
+        public Sprite ladder, spike, coin, gem, heart, flagOff, flagOn, beacon, platform, star, white, glow;
     }
 
     class Sfx
     {
-        public AudioClip jump, coin, gem, hurt, fall, defeat, checkpoint, extraLife, levelComplete, gameOver, click;
+        public AudioClip jump, coin, gem, hurt, fall, defeat, checkpoint, extraLife, levelComplete, gameOver, click, dawn;
         public Dictionary<string, AudioClip> music = new Dictionary<string, AudioClip>();
     }
 
@@ -267,6 +267,34 @@ public static class LumiBuilder
             EditorApplication.Exit(1);
     }
 
+    /// <summary>
+    /// Teste do final: gera um executável que começa a Fase 3 com a Lumi já no farol,
+    /// para ver a comemoração e o amanhecer sem jogar a fase toda. Não altera a cena salva.
+    /// </summary>
+    public static void BuildFinaleTest()
+    {
+        var last = Levels[Levels.Length - 1];
+        string scenePath = $"{SceneDir}/{last.Scene}.unity";
+        string testPath = $"{SceneDir}/_FinaleTest.unity";
+        AssetDatabase.CopyAsset(scenePath, testPath);
+        var scene = EditorSceneManager.OpenScene(testPath);
+        var player = Object.FindAnyObjectByType<PlayerController>();
+        var goal = Object.FindAnyObjectByType<LevelGoal>();
+        player.transform.position = goal.transform.position + new Vector3(-0.3f, 0f, 0f);
+        Object.FindAnyObjectByType<Camera>().transform.position = new Vector3(goal.transform.position.x, 6f, -10f);
+        EditorSceneManager.SaveScene(scene);
+
+        var options = new BuildPlayerOptions
+        {
+            scenes = new[] { testPath, $"{SceneDir}/Victory.unity" },
+            locationPathName = "Build_FinaleTest/Lumi.exe",
+            target = BuildTarget.StandaloneWindows64
+        };
+        var report = BuildPipeline.BuildPlayer(options);
+        AssetDatabase.DeleteAsset(testPath);
+        Debug.Log("[Lumi] Teste do final: " + report.summary.result);
+    }
+
     /// <summary>Tira um print de cada fase inteira em Screenshots/ (útil para o README).</summary>
     public static void CaptureLevelPreviews()
     {
@@ -353,7 +381,7 @@ public static class LumiBuilder
 
     static Color32 Rgb(int r, int g, int b, int a = 255) => new Color32((byte)r, (byte)g, (byte)b, (byte)a);
 
-    static Sprite SaveSprite(string name, Px px, Vector2? pivot = null, SpriteMeshType mesh = SpriteMeshType.Tight)
+    static Sprite SaveSprite(string name, Px px, Vector2? pivot = null, SpriteMeshType mesh = SpriteMeshType.Tight, FilterMode filter = FilterMode.Point)
     {
         string path = $"{SpriteDir}/{name}.png";
         var tex = new Texture2D(px.W, px.H, TextureFormat.RGBA32, false);
@@ -367,7 +395,7 @@ public static class LumiBuilder
         ti.textureType = TextureImporterType.Sprite;
         ti.spriteImportMode = SpriteImportMode.Single;
         ti.spritePixelsPerUnit = PPU;
-        ti.filterMode = FilterMode.Point;
+        ti.filterMode = filter;
         ti.textureCompression = TextureImporterCompression.Uncompressed;
         ti.alphaIsTransparency = true;
         ti.mipmapEnabled = false;
@@ -519,6 +547,10 @@ public static class LumiBuilder
 
         p = new Px(4, 4); p.Rect(0, 0, 4, 4, Rgb(255, 255, 255));
         a.white = SaveSprite("white", p);
+
+        p = new Px(128, 128);                                         // luz do farol (fim do jogo)
+        p.Glow(64, 64, 64, Rgb(255, 255, 255), 255);
+        a.glow = SaveSprite("light_glow", p, null, SpriteMeshType.FullRect, FilterMode.Bilinear);
         return a;
     }
 
@@ -668,6 +700,8 @@ public static class LumiBuilder
         a.levelComplete = SaveWav("sfx_levelcomplete", Notes(Wave.Square, new[] { 523f, 659f, 784f, 1047f, 784f, 1047f }, 0.11f, 0.6f, 0.35f));
         a.gameOver = SaveWav("sfx_gameover", Notes(Wave.Triangle, new[] { 392f, 330f, 262f, 196f }, 0.28f, 0.7f, 0.6f));
         a.click = SaveWav("sfx_click", Tone(Wave.Square, 1200, 900, 0.04f, 0.3f));
+        a.dawn = SaveWav("sfx_dawn", Mix(Notes(Wave.Triangle, new[] { 523f, 659f, 784f, 1047f, 1319f, 1568f, 2093f }, 0.16f, 1.6f, 0.45f),
+                                         Tone(Wave.Sine, 262f, 262f, 2.6f, 0.35f)));
 
         // Acordes em notas MIDI (60 = Dó central)
         a.music["music_menu"] = SaveWav("music_menu", Music(new[] { new[] { 60, 64, 67 }, new[] { 57, 60, 64 }, new[] { 53, 57, 60 }, new[] { 55, 59, 62 } }, 84, Wave.Sine, 3, 0.8f));
@@ -924,7 +958,7 @@ public static class LumiBuilder
                     case 'E': MakeShadow(p, objects); break;
                     case 'F': MakeBat(p, objects); break;
                     case 'C': MakeCheckpoint(p, objects); break;
-                    case 'X': MakeGoal(p, objects); break;
+                    case 'X': MakeGoal(p, objects, index == Levels.Length - 1 ? stars : null); break;
                     case '=':
                         if (platformsDone.Contains(new Vector2Int(x, y))) break;
                         int len = 0;
@@ -1072,7 +1106,7 @@ public static class LumiBuilder
         SetField(cp, "spawnPoint", spawn);
     }
 
-    static void MakeGoal(Vector3 p, Transform parent)
+    static void MakeGoal(Vector3 p, Transform parent, Transform finaleStars)
     {
         var go = Spr("Farol", art.beacon, p + new Vector3(0f, 0.5f, 0f), 3, parent);
         var bc = go.AddComponent<BoxCollider2D>(); bc.isTrigger = true; bc.size = new Vector2(1f, 2f);
@@ -1080,6 +1114,19 @@ public static class LumiBuilder
         fx.transform.localPosition = new Vector3(0f, 0.4f, 0f);
         var goal = go.AddComponent<LevelGoal>();
         SetField(goal, "celebrationEffect", fx.GetComponent<ParticleSystem>());
+
+        // Último farol: luz que se espalha e céu que amanhece
+        if (finaleStars != null)
+        {
+            var glow = Spr("LuzDoFarol", art.glow, go.transform.position + new Vector3(0f, 0.6f, 0f), -15, parent);
+            glow.transform.localScale = Vector3.one * 0.5f;
+            glow.SetActive(false);
+            var finale = go.AddComponent<BeaconFinale>();
+            SetField(finale, "lightGlow", glow.GetComponent<SpriteRenderer>());
+            SetField(finale, "starsRoot", finaleStars);
+            SetField(finale, "finaleSound", sfx.dawn);
+            SetField(goal, "finale", finale);
+        }
     }
 
     static void MakeMovingPlatform(int x, int y, int len, int range, Transform parent)
@@ -1218,12 +1265,15 @@ public static class LumiBuilder
         var camGo = new GameObject("Main Camera"); camGo.tag = "MainCamera";
         var cam = camGo.AddComponent<Camera>(); cam.orthographic = true; cam.orthographicSize = 5.5f;
         cam.clearFlags = CameraClearFlags.SolidColor;
-        cam.backgroundColor = name == "GameOver" ? new Color32(30, 10, 24, 255) : new Color32(18, 24, 48, 255);
+        cam.backgroundColor = name == "GameOver" ? new Color32(30, 10, 24, 255)
+                          : name == "Victory" ? new Color32(140, 191, 242, 255)   // céu de amanhecer, igual ao fim da Fase 3
+                          : new Color32(18, 24, 48, 255);
         camGo.transform.position = new Vector3(0, 0, -10);
         camGo.AddComponent<AudioListener>();
 
         var rnd = new System.Random(name.Length);
-        for (int i = 0; i < 60; i++)
+        int starCount = name == "Victory" ? 0 : 60;   // na vitória já é dia
+        for (int i = 0; i < starCount; i++)
         {
             var s = Spr("estrela", art.star, new Vector3((float)rnd.NextDouble() * 22 - 11, (float)rnd.NextDouble() * 12 - 6, 5), -20);
             s.transform.localScale = Vector3.one * (0.5f + (float)rnd.NextDouble());
@@ -1256,11 +1306,16 @@ public static class LumiBuilder
         else
         {
             bool win = name == "Victory";
-            Label(root, win ? "O FAROL ACENDEU!" : "FIM DE JOGO", 120, new Vector2(0.5f, 1), new Vector2(0, -60), new Vector2(1600, 160), TextAlignmentOptions.Center,
-                win ? (Color)gold : new Color32(240, 90, 110, 255));
-            Label(root, win ? "Lumi trouxe a luz de volta à floresta." : "As sombras venceram desta vez...", 36,
-                new Vector2(0.5f, 1), new Vector2(0, -230), new Vector2(1400, 60), TextAlignmentOptions.Center, new Color(1, 1, 1, 0.85f));
-            var final = Label(root, "Pontuação: 0", 44, new Vector2(0.5f, 0.5f), new Vector2(0, -110), new Vector2(900, 120), TextAlignmentOptions.Center);
+            // Na vitória o céu é claro: textos escuros para dar contraste
+            Color32 navy = new Color32(32, 40, 92, 255);
+            var title = Label(root, win ? "O FAROL ACENDEU!" : "FIM DE JOGO", 120, new Vector2(0.5f, 1), new Vector2(0, -60), new Vector2(1600, 160), TextAlignmentOptions.Center,
+                win ? (Color)Color.white : new Color32(240, 90, 110, 255));
+            if (win) { title.outlineWidth = 0.25f; title.outlineColor = new Color32(214, 140, 40, 255); }
+            var sub = Label(root, win ? "Lumi trouxe a luz de volta à floresta." : "As sombras venceram desta vez...", 36,
+                new Vector2(0.5f, 1), new Vector2(0, -230), new Vector2(1400, 60), TextAlignmentOptions.Center, win ? (Color)navy : new Color(1, 1, 1, 0.85f));
+            var final = Label(root, "Pontuação: 0", 44, new Vector2(0.5f, 0.5f), new Vector2(0, -110), new Vector2(900, 120), TextAlignmentOptions.Center,
+                win ? (Color)navy : Color.white);
+            if (win) { sub.outlineWidth = 0f; final.outlineWidth = 0f; }
             SetField(actions, "finalScoreText", final);
             MakeButton(root, win ? "Jogar de novo" : "Tentar de novo", new Vector2(0, -250), actions.StartGame);
             MakeButton(root, "Menu", new Vector2(0, -370), actions.BackToMenu);

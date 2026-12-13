@@ -43,6 +43,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float groundCheckRadius = 0.15f;
     [SerializeField] private LayerMask groundLayer;
 
+    [Header("Comemoração (fim do jogo)")]
+    [SerializeField] private float celebrateJumpForce = 9f;
+
     [Header("Queda")]
     [Tooltip("Abaixo desta altura conta como queda, mesmo se a zona de queda falhar.")]
     [SerializeField] private float fallLimitY = -8f;
@@ -83,6 +86,7 @@ public class PlayerController : MonoBehaviour
     private bool controlsDisabled;
     private float defaultGravity;
     private Vector3 levelStartPosition;
+    private bool celebrating;
     private MovingPlatform currentPlatform;
     private Coroutine invincibilityCoroutine;
 
@@ -129,8 +133,27 @@ public class PlayerController : MonoBehaviour
         HandleTimers();
         HandleClimbState();
         HandleJump();
+        HandleCelebration();
         HandleFacing();
         UpdateAnimator();
+    }
+
+    // ---------------------------------------------------------------- Comemoração
+
+    /// <summary>Fim do jogo: trava os comandos e a Lumi fica pulando de alegria olhando para o alvo.</summary>
+    public void Celebrate(Transform lookAt)
+    {
+        celebrating = true;
+        controlsDisabled = true;
+        StopClimbing();
+        if (sr != null && lookAt != null) sr.flipX = lookAt.position.x < transform.position.x;
+    }
+
+    private void HandleCelebration()
+    {
+        // Pula de novo assim que toca o chão
+        if (celebrating && isGrounded && rb.GetVelocity().y <= 0.1f)
+            Jump(celebrateJumpForce);
     }
 
     private void FixedUpdate()
