@@ -249,6 +249,8 @@ public static class LumiBuilder
         // A Vercel já comprime os arquivos na transferência.
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
         PlayerSettings.WebGL.decompressionFallback = false;
+        // Nomes de arquivo únicos a cada build: o navegador nunca mistura versões antigas e novas do cache
+        PlayerSettings.WebGL.nameFilesAsHashes = true;
         PlayerSettings.WebGL.template = "APPLICATION:Default";
         PlayerSettings.defaultWebScreenWidth = 1280;
         PlayerSettings.defaultWebScreenHeight = 720;
@@ -259,10 +261,19 @@ public static class LumiBuilder
             scenes = Array.ConvertAll(EditorBuildSettings.scenes, s => s.path),
             locationPathName = "WebBuild",
             target = BuildTarget.WebGL,
-            options = BuildOptions.None
+            options = BuildOptions.CleanBuildCache   // evita restos de builds anteriores
         };
         var report = BuildPipeline.BuildPlayer(options);
         Debug.Log("[Lumi] Build WebGL: " + report.summary.result + " (" + report.summary.totalErrors + " erros)");
+
+        // A build limpa apaga a pasta: recoloca a configuração da Vercel guardada em Deploy/
+        if (Directory.Exists("Deploy"))
+            foreach (string file in Directory.GetFiles("Deploy", "*", SearchOption.AllDirectories))
+            {
+                string target = Path.Combine("WebBuild", Path.GetRelativePath("Deploy", file));
+                Directory.CreateDirectory(Path.GetDirectoryName(target));
+                File.Copy(file, target, true);
+            }
         if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
             EditorApplication.Exit(1);
     }
@@ -293,6 +304,22 @@ public static class LumiBuilder
         var report = BuildPipeline.BuildPlayer(options);
         AssetDatabase.DeleteAsset(testPath);
         Debug.Log("[Lumi] Teste do final: " + report.summary.result);
+    }
+
+    /// <summary>Versão WebGL de diagnóstico (com nomes das funções) em WebBuild_Debug/.</summary>
+    public static void BuildWebGLDebug()
+    {
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
+        PlayerSettings.WebGL.debugSymbolMode = WebGLDebugSymbolMode.Embedded;
+        var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+        {
+            scenes = Array.ConvertAll(EditorBuildSettings.scenes, s => s.path),
+            locationPathName = "WebBuild_Debug",
+            target = BuildTarget.WebGL,
+            options = BuildOptions.Development
+        });
+        PlayerSettings.WebGL.debugSymbolMode = WebGLDebugSymbolMode.Off;
+        Debug.Log("[Lumi] Build WebGL debug: " + report.summary.result);
     }
 
     /// <summary>Tira um print de cada fase inteira em Screenshots/ (útil para o README).</summary>

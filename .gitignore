@@ -27,3 +27,5 @@
 /[Ww]eb[Bb]uild/
 .vercel/
 /Build_FinaleTest/
+/WebBuild_Debug/
+/Deploy/.vercel/

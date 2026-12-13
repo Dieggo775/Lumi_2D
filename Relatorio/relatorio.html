@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Relatório Teórico - Lumi</title>
+<style>
+  @page { size: A4; margin: 3cm 2cm 2cm 3cm; }
+  @page :first { margin: 2cm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 12pt; line-height: 1.5; color: #111; text-align: justify; }
+  h1 { font-size: 14pt; text-transform: uppercase; margin: 0 0 12pt; page-break-after: avoid; }
+  h2 { font-size: 12pt; margin: 18pt 0 6pt; page-break-after: avoid; }
+  p { margin: 0 0 8pt; text-indent: 1.25cm; }
+  p.noindent, li p { text-indent: 0; }
+  ul, ol { margin: 0 0 8pt; }
+  li { margin-bottom: 3pt; }
+  .chapter { page-break-before: always; }
+  figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid #ccc; }
+  figcaption { font-size: 10pt; margin-top: 4pt; text-align: center; }
+  figcaption b { font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; font-size: 10.5pt; margin: 8pt 0 4pt; page-break-inside: avoid; text-align: left; line-height: 1.3; }
+  th, td { border: 1px solid #888; padding: 4pt 6pt; vertical-align: top; }
+  th { background: #eee; }
+  .tbl { page-break-inside: avoid; }
+  .tcap { font-size: 10pt; text-align: center; margin-bottom: 4pt; }
+  .src { font-size: 10pt; text-align: center; margin: 0 0 10pt; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; line-height: 1.3; background: #f5f5f5; border: 1px solid #ddd; padding: 6pt 8pt; white-space: pre-wrap; page-break-inside: avoid; text-align: left; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 10.5pt; }
+
+  /* Capa */
+  .cover { height: 25.5cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; text-transform: uppercase; font-weight: bold; }
+  .cover .top p, .cover .bottom p { text-indent: 0; text-align: center; margin: 0; }
+  .cover .title { font-size: 16pt; }
+  .cover .subtitle { font-size: 12pt; text-transform: none; font-weight: normal; margin-top: 8pt; }
+  .fill { background: #fff3a8; }
+
+  /* Folha de rosto */
+  .rosto { page-break-before: always; height: 24.5cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+  .rosto p { text-indent: 0; text-align: center; }
+  .rosto .nature { width: 8cm; margin-left: auto; text-align: justify; font-size: 10.5pt; line-height: 1.3; }
+
+  /* Sumário */
+  .toc p { text-indent: 0; display: flex; margin: 0 0 4pt; }
+  .toc p span.dots { flex: 1; border-bottom: 1px dotted #555; margin: 0 4pt 5pt; }
+  .toc p.sub { padding-left: 1cm; }
+  .refs p { text-indent: 0; text-align: left; margin-bottom: 10pt; }
+</style>
+</head>
+<body>
+
+<!-- ===================== CAPA ===================== -->
+<div class="cover">
+  <div class="top">
+    <p>FECAF</p>
+    <p>Análise e Desenvolvimento de Sistemas</p>
+    <p>&nbsp;</p>
+    <p>Diego do Monte Araujo</p>
+    <p style="text-transform:none">RA: 46002</p>
+  </div>
+  <div>
+    <p class="title">Lumi: desenvolvimento de um jogo de plataforma 2D na Unity</p>
+    <p class="subtitle">Relatório teórico da disciplina de Game Development</p>
+  </div>
+  <div class="bottom">
+    <p>Taboão da Serra</p>
+    <p>2026</p>
+  </div>
+</div>
+
+<!-- ===================== FOLHA DE ROSTO ===================== -->
+<div class="rosto">
+  <div>
+    <p><b>DIEGO DO MONTE ARAUJO</b></p>
+    <p>RA: 46002</p>
+  </div>
+  <div>
+    <p><b>LUMI: DESENVOLVIMENTO DE UM JOGO DE PLATAFORMA 2D NA UNITY</b></p>
+    <p>&nbsp;</p>
+    <p class="nature">Relatório teórico apresentado à disciplina de Game Development do curso de Análise e Desenvolvimento de Sistemas da FECAF, como parte da avaliação do projeto prático.</p>
+    <p>&nbsp;</p>
+    <p class="nature">Tutor da disciplina: Vitor Vieira</p>
+  </div>
+  <div>
+    <p>Taboão da Serra</p>
+    <p>2026</p>
+  </div>
+</div>
+
+<!-- ===================== SUMÁRIO ===================== -->
+<div class="chapter toc">
+  <h1 style="text-align:center">Sumário</h1>
+  <p>1 INTRODUÇÃO<span class="dots"></span>4</p>
+  <p>2 PRINCÍPIOS DE JOGOS DE PLATAFORMA 2D<span class="dots"></span>5</p>
+  <p>3 PLANEJAMENTO DO PROJETO E MECÂNICAS PROPOSTAS<span class="dots"></span>7</p>
+  <p>4 DESIGN DE NÍVEIS E PROGRESSÃO DE DIFICULDADE<span class="dots"></span>10</p>
+  <p>5 INTERATIVIDADE, HUD E FEEDBACK<span class="dots"></span>13</p>
+  <p>6 ASSETS, SPRITES E ANIMAÇÕES NA UNITY<span class="dots"></span>15</p>
+  <p>7 LÓGICA DE PROGRAMAÇÃO EM C# E GAME LOOP<span class="dots"></span>17</p>
+  <p>8 ÁUDIO E EFEITOS SONOROS<span class="dots"></span>20</p>
+  <p>9 CONEXÃO ENTRE TEORIA E PRÁTICA<span class="dots"></span>21</p>
+  <p>10 CONCLUSÃO<span class="dots"></span>23</p>
+  <p>REFERÊNCIAS<span class="dots"></span>24</p>
+</div>
+
+<!-- ===================== 1 INTRODUÇÃO ===================== -->
+<div class="chapter">
+<h1>1 Introdução</h1>
+
+<p>Este relatório apresenta os fundamentos teóricos aplicados no desenvolvimento de <b>Lumi</b>, um jogo de plataforma 2D criado na engine Unity 6 com programação em C#. O objetivo do projeto foi construir uma experiência jogável completa, com mecânicas de movimento fluidas, níveis com dificuldade progressiva, interface clara e retorno visual e sonoro, que pudesse servir como peça de portfólio.</p>
+
+<p>Na história, o farol que iluminava a floresta se apagou e as sombras tomaram conta. O jogador controla Lumi, a última centelha de luz, que precisa atravessar três regiões — a Floresta Adormecida, as Cavernas de Cristal e a Torre do Farol — para reacender o farol no topo da torre. A narrativa é simples, mas dá sentido às escolhas visuais (um personagem luminoso em cenários escuros), aos coletáveis (fagulhas e cristais de luz) e ao final do jogo, quando a luz do farol se espalha pelo céu e a noite vira dia.</p>
+
+<figure>
+  <img src="../Screenshots/Menu.png" style="width:62%">
+  <figcaption><b>Figura 1</b> – Menu principal de Lumi</figcaption>
+</figure>
+<p class="src">Fonte: elaborado pelo autor (2026).</p>
+
+<p>O projeto foi organizado em três entregas: este relatório teórico, o jogo propriamente dito (executável para Windows, versão para navegador e repositório no GitHub com código-fonte, assets e documentação) e um vídeo de apresentação. Ao longo dos capítulos seguintes, cada conceito é relacionado à forma como foi implementado no jogo, com trechos de código e imagens.</p>
+
+<p class="noindent">O jogo e o código-fonte estão disponíveis em:</p>
+<ul>
+  <li>Jogar no navegador: <b>https://lumi-2d-tau.vercel.app</b></li>
+  <li>Código-fonte: <b>https://github.com/Dieggo775/Lumi_2D</b></li>
+</ul>
+</div>
+
+<!-- ===================== 2 PRINCÍPIOS ===================== -->
+<div class="chapter">
+<h1>2 Princípios de jogos de plataforma 2D</h1>
+
+<p>Jogos de plataforma são um dos gêneros mais antigos dos videogames. Seu núcleo é deslocar um personagem por um espaço com chão, buracos e obstáculos, exigindo do jogador precisão no tempo e na direção dos saltos. Embora a regra pareça simples, a qualidade de um jogo de plataforma depende quase inteiramente da <b>sensação de controle</b> — o que Swink (2009) chama de <i>game feel</i>: a impressão de que o personagem responde exatamente à intenção do jogador.</p>
+
+<h2>2.1 Controle responsivo</h2>
+<p>O primeiro princípio é que o personagem deve reagir imediatamente aos comandos. Atrasos perceptíveis entre apertar um botão e ver o resultado fazem o jogador sentir que "o jogo errou", mesmo quando a física está correta. Por outro lado, um movimento que acelera e para de forma instantânea parece rígido. A solução comum é usar <b>aceleração e desaceleração curtas</b>: rápidas o bastante para parecerem imediatas, mas suaves o suficiente para dar peso ao personagem.</p>
+
+<h2>2.2 O pulo como mecânica central</h2>
+<p>O pulo é a ação mais importante do gênero e merece atenção especial. Três técnicas são amplamente usadas em jogos modernos para torná-lo mais justo e expressivo:</p>
+<ul>
+  <li><b>Pulo de altura variável:</b> segurar o botão produz um pulo mais alto; soltar cedo corta a subida. Isso dá ao jogador controle fino sobre a altura sem precisar de dois botões.</li>
+  <li><b><i>Coyote time</i>:</b> uma pequena janela de tempo em que o jogador ainda pode pular depois de sair da beirada. O nome vem do personagem de desenho animado que só cai quando percebe que está no ar. Sem isso, pulos feitos "no último instante" falham e parecem injustos.</li>
+  <li><b><i>Jump buffer</i>:</b> se o jogador aperta o pulo um pouco antes de tocar o chão, o comando é guardado e executado assim que ele pousa.</li>
+</ul>
+<p>Outro recurso comum é fazer o personagem <b>cair mais rápido do que sobe</b>. Na vida real a subida e a descida têm a mesma duração, mas nos jogos uma queda mais rápida deixa o pulo mais "firme" e menos flutuante.</p>
+
+<h2>2.3 Leitura do espaço e risco</h2>
+<p>Em um jogo de plataforma, o jogador precisa entender visualmente o que é chão, o que é perigoso e o que é recompensa. Por isso o gênero usa <b>linguagem visual consistente</b>: blocos sólidos com a parte de cima destacada, espinhos com formato pontiagudo, inimigos com olhos e cores contrastantes, coletáveis brilhantes. Também é comum dar ao jogador <b>tolerância ao erro</b>, como vidas, pontos de retorno (<i>checkpoints</i>) e invencibilidade temporária após levar dano.</p>
+
+<h2>2.4 Ensinar jogando</h2>
+<p>Por fim, bons jogos de plataforma ensinam suas regras pelo próprio design das fases, em vez de longos tutoriais. Uma nova habilidade é apresentada em um ambiente seguro, depois testada com algum risco e, por fim, combinada com as anteriores. Esse princípio orientou o design dos níveis de Lumi, descrito no capítulo 4.</p>
+</div>
+
+<!-- ===================== 3 PLANEJAMENTO ===================== -->
+<div class="chapter">
+<h1>3 Planejamento do projeto e mecânicas propostas</h1>
+
+<h2>3.1 Conceito</h2>
+<p>O conceito partiu de um contraste visual simples: um personagem feito de luz em mundos escuros. Isso resolveu várias decisões ao mesmo tempo: o personagem se destaca naturalmente na tela; os coletáveis (fagulhas de luz) reforçam o tema; os inimigos são "sombras"; e o objetivo final — reacender um farol — fecha a história com uma imagem forte, o céu amanhecendo.</p>
+
+<h2>3.2 Escopo e organização</h2>
+<p>O escopo foi definido para caber no prazo da disciplina, priorizando qualidade de controle em vez de quantidade de conteúdo:</p>
+<ul>
+  <li>3 fases com temas e desafios diferentes;</li>
+  <li>2 tipos de inimigo (um terrestre e um voador);</li>
+  <li>3 tipos de coletável;</li>
+  <li>menu principal, pausa, fim de jogo e vitória;</li>
+  <li>versões para Windows e para navegador.</li>
+</ul>
+<p>O código foi separado em pastas por responsabilidade (Core, Player, Enemies, Gameplay, Camera e UI), o que facilita a manutenção e deixa claro onde cada regra do jogo está implementada.</p>
+
+<h2>3.3 Mecânicas implementadas</h2>
+<div class="tbl"><p class="tcap"><b>Tabela 1</b> – Mecânicas do jogo</p>
+<table>
+  <tr><th style="width:22%">Mecânica</th><th>Descrição</th><th style="width:22%">Script</th></tr>
+  <tr><td>Andar e correr</td><td>Setas ou A/D movem a Lumi; segurar Shift aumenta a velocidade de 5 para 8,5 unidades por segundo, com aceleração suave.</td><td>PlayerController</td></tr>
+  <tr><td>Pular</td><td>Espaço; altura variável, <i>coyote time</i> (0,1 s), <i>jump buffer</i> (0,12 s) e queda 1,8 vez mais rápida.</td><td>PlayerController</td></tr>
+  <tr><td>Escalar</td><td>Ao encostar em uma escada, setas para cima/baixo sobem e descem sem gravidade.</td><td>PlayerController, Ladder</td></tr>
+  <tr><td>Dano</td><td>Inimigos e espinhos tiram uma vida, empurram a Lumi e a deixam invencível por 1,5 s (piscando).</td><td>PlayerController, Hazard</td></tr>
+  <tr><td>Derrotar inimigos</td><td>Pular em cima de uma sombra ou morcego derrota o inimigo e faz a Lumi quicar.</td><td>EnemyPatrol, EnemyFlyer</td></tr>
+  <tr><td>Coletáveis</td><td>Fagulhas (10 pontos; 50 dão uma vida extra), cristais (500 pontos) e corações (+1 vida).</td><td>Collectible</td></tr>
+  <tr><td>Checkpoints e quedas</td><td>Bandeiras salvam o ponto de retorno; cair em um buraco tira uma vida e leva de volta à última bandeira.</td><td>Checkpoint, KillZone</td></tr>
+  <tr><td>Plataformas móveis</td><td>Vão e voltam entre dois pontos e carregam a Lumi.</td><td>MovingPlatform</td></tr>
+  <tr><td>Fim de fase e final</td><td>O farol leva à próxima fase; no último farol, a Lumi comemora e o céu amanhece.</td><td>LevelGoal, BeaconFinale</td></tr>
+</table></div>
+<p class="src">Fonte: elaborado pelo autor (2026).</p>
+
+<h2>3.4 Controles</h2>
+<div class="tbl"><p class="tcap"><b>Tabela 2</b> – Controles</p>
+<table>
+  <tr><th>Tecla</th><th>Ação</th></tr>
+  <tr><td>← → ou A / D</td><td>Andar</td></tr>
+  <tr><td>Shift + direção</td><td>Correr</td></tr>
+  <tr><td>Espaço</td><td>Pular (segurar = pulo mais alto)</td></tr>
+  <tr><td>↑ ↓ ou W / S</td><td>Subir e descer escadas</td></tr>
+  <tr><td>Esc ou P</td><td>Pausar</td></tr>
+</table></div>
+<p class="src">Fonte: elaborado pelo autor (2026).</p>
+
+<h2>3.5 Regras de pontuação e vidas</h2>
+<p>A Lumi começa com 3 vidas (máximo de 5). A pontuação recompensa exploração e domínio das mecânicas: cada fagulha vale 10 pontos, cada cristal 500, derrotar uma sombra 100, um morcego 150, e completar uma fase dá 1000 pontos de bônus. Ao juntar 50 fagulhas, o jogador ganha uma vida extra; se já estiver com o máximo, recebe 500 pontos no lugar. Quando as vidas acabam, a tela de fim de jogo mostra a pontuação e permite recomeçar.</p>
+</div>
+
+<!-- ===================== 4 NÍVEIS ===================== -->
+<div class="chapter">
+<h1>4 Design de níveis e progressão de dificuldade</h1>
+
+<p>O design das fases seguiu o princípio de <b>apresentar, testar e combinar</b> (ROGERS, 2014): cada fase introduz uma habilidade nova em um ponto seguro, depois exige essa habilidade com algum risco e, na fase seguinte, a combina com o que já foi aprendido. Dicas curtas escritas no próprio cenário substituem um tutorial separado.</p>
+
+<h2>4.1 Medindo o pulo</h2>
+<p>Antes de desenhar as fases, foi preciso saber até onde a Lumi alcança. Com velocidade inicial de pulo <i>v</i> = 13 unidades/s e gravidade <i>g</i> = 9,81 × 3 (escala de gravidade do personagem), a altura máxima é:</p>
+<p style="text-align:center; text-indent:0"><i>h</i> = <i>v</i>² / (2<i>g</i>) = 169 / 58,86 ≈ <b>2,9 blocos</b></p>
+<p>Por isso, toda plataforma que o jogador precisa alcançar fica no máximo <b>2 blocos acima</b> do chão. Da mesma forma, o tempo de voo do pulo (cerca de 0,77 s) permite atravessar cerca de 3,8 blocos andando e 6,5 blocos correndo. Assim, buracos de até 3 blocos são vencidos andando, e um buraco de 5 blocos <b>obriga</b> o jogador a correr — o que foi usado para ensinar a corrida.</p>
+
+<h2>4.2 Fases desenhadas em texto</h2>
+<p>As fases são descritas como mapas de texto, em que cada caractere representa um elemento. Um script de editor (<code>LumiBuilder</code>) lê esses mapas e monta a cena na Unity, com tilemap, colisores e objetos. Isso facilitou ajustar a dificuldade: mudar a largura de um buraco é editar uma linha de texto.</p>
+<pre>#  chão        H  escada        ^  espinho     o  fagulha
+G  cristal     +  coração       E  sombra      F  morcego
+C  checkpoint  X  farol         =  plataforma móvel   P  início
+
+"  P                       ^  E      C    ###   E                ^^  E       X   "
+"###############  ##############   #################  ###########################"</pre>
+<p class="src">Trecho do mapa da Fase 1. Fonte: elaborado pelo autor (2026).</p>
+
+<h2>4.3 As três fases</h2>
+<div class="tbl"><p class="tcap"><b>Tabela 3</b> – Progressão das fases</p>
+<table>
+  <tr><th style="width:20%">Fase</th><th style="width:25%">Ensina</th><th>Desafios</th></tr>
+  <tr><td><b>1. Floresta Adormecida</b></td><td>Andar, pular, coletar, pisar em inimigos</td><td>Buracos de 2 e 3 blocos, espinhos isolados, sombras lentas, plataformas baixas e um degrau. Um checkpoint no meio.</td></tr>
+  <tr><td><b>2. Cavernas de Cristal</b></td><td>Escalar e correr</td><td>Parede alta que só é vencida pela escada; buraco de 5 blocos que só é vencido correndo; plataforma móvel sobre um fosso; teto baixo; mais inimigos. Dois checkpoints.</td></tr>
+  <tr><td><b>3. Torre do Farol</b></td><td>Tudo junto</td><td>Fosso de espinhos atravessado por plataforma móvel enquanto um morcego passa; escalada da torre; passarela alta com inimigo; morcegos em altura de pulo; espinhos na área de pouso.</td></tr>
+</table></div>
+<p class="src">Fonte: elaborado pelo autor (2026).</p>
+
+<figure>
+  <img src="../Screenshots/Level1.png">
+  <figcaption><b>Figura 2</b> – Visão completa da Fase 1 (Floresta Adormecida)</figcaption>
+</figure>
+<p class="src">Fonte: elaborado pelo autor (2026).</p>
+
+<figure>
+  <img src="../Screenshots/Level2.png">
+  <figcaption><b>Figura 3</b> – Visão completa da Fase 2 (Cavernas de Cristal): escada, buraco largo e plataforma móvel</figcaption>
+</figure>
+<p class="src">Fonte: elaborado pelo autor (2026).</p>
+
+<figure>
+  <img src="../Screenshots/Level3.png">
+  <figcaption><b>Figura 4</b> – Visão completa da Fase 3 (Torre do Farol): fosso de espinhos, torre e passarela</figcaption>
+</figure>
+<p class="src">Fonte: elaborado pelo autor (2026).</p>
+
+<h2>4.4 Ritmo, recompensa e tolerância</h2>
+<p>As fagulhas foram posicionadas como <b>guias de trajetória</b>: um arco de fagulhas sobre um buraco mostra a curva do pulo esperada, e fagulhas no alto de plataformas convidam o jogador a explorá-las. Cristais e corações ficam em pontos um pouco mais difíceis, recompensando quem arrisca. Checkpoints são colocados logo depois de trechos novos, para que um erro não obrigue a repetir a fase inteira. Paredes invisíveis nas bordas e uma zona de queda abaixo do mapa garantem que o jogador nunca fique preso fora da área jogável.</p>
+</div>
+
+<!-- ===================== 5 HUD ===================== -->
+<div class="chapter">
+<h1>5 Interatividade, HUD e feedback</h1>
+
+<p>O <b>HUD</b> (<i>heads-up display</i>) é a camada de informação sobreposta ao jogo. Ele deve mostrar apenas o essencial, ser lido de relance e não cobrir a ação. Em Lumi, o HUD ocupa os cantos superiores da tela:</p>
+<ul>
+  <li><b>Canto esquerdo:</b> corações (até cinco; os perdidos ficam apagados) e o número de vidas;</li>
+  <li><b>Centro:</b> número da fase ("Fase 1/3") e o nome da região;</li>
+  <li><b>Canto direito:</b> pontuação com seis dígitos e o contador de fagulhas.</li>
+</ul>
+
+<figure>
+  <img src="../Screenshots/Gameplay_Fase1_pulo.jpg" style="width:85%">
+  <figcaption><b>Figura 5</b> – HUD durante o jogo: corações e vidas, fase, pontuação e fagulhas, além de uma dica no cenário</figcaption>
+</figure>
+<p class="src">Fonte: elaborado pelo autor (2026).</p>
+
+<h2>5.1 Feedback</h2>
+<p>Feedback é a resposta do jogo a cada ação do jogador. Ele confirma que a ação aconteceu e comunica suas consequências. Swink (2009) destaca que pequenos efeitos visuais e sonoros, somados, são o que tornam um jogo "gostoso" de controlar. Em Lumi, praticamente toda ação tem uma resposta visual e uma sonora:</p>
+<div class="tbl"><p class="tcap"><b>Tabela 4</b> – Feedback por ação</p>
+<table>
+  <tr><th>Ação</th><th>Feedback visual</th><th>Feedback sonoro</th></tr>
+  <tr><td>Pular / pousar</td><td>Animação de pulo e queda; poeira nos pés</td><td>Som de pulo ascendente</td></tr>
+  <tr><td>Coletar fagulha ou cristal</td><td>Partículas da cor do item; o número no HUD "pula"</td><td>Blip de dois tons (fagulha) e arpejo (cristal)</td></tr>
+  <tr><td>Levar dano</td><td>Rosto de dor, empurrão, personagem piscando, tremida de câmera, coração apagado</td><td>Som grave descendente com ruído</td></tr>
+  <tr><td>Derrotar inimigo</td><td>Inimigo achatado e partículas roxas; Lumi quica</td><td>Som de estouro</td></tr>
+  <tr><td>Checkpoint</td><td>Bandeira cinza fica azul brilhante</td><td>Arpejo curto</td></tr>
+  <tr><td>Vida extra</td><td>Coração acende no HUD</td><td>Arpejo ascendente longo</td></tr>
+  <tr><td>Fim do jogo</td><td>Lumi pula comemorando; luz sai do farol e o céu amanhece</td><td>Arpejo de amanhecer</td></tr>
+</table></div>
+<p class="src">Fonte: elaborado pelo autor (2026).</p>
+
+<h2>5.2 Interface e fluxo de telas</h2>
+<p>O fluxo do jogo é: Menu principal → Fase 1 → Fase 2 → Fase 3 → Vitória, com a tela de Fim de Jogo acessível de qualquer fase quando as vidas acabam. A pausa (Esc ou P) congela o tempo do jogo, silencia o áudio e mostra os botões "Continuar" e "Menu". Os botões usam cores contrastantes e mudam de tom ao passar o mouse. Na versão para navegador, o botão "Sair" é escondido, pois não é possível fechar uma aba pelo jogo.</p>
+</div>
+
+<!-- ===================== 6 ASSETS ===================== -->
+<div class="chapter">
+<h1>6 Assets, sprites e animações na Unity</h1>
+
+<h2>6.1 Sprites e estilo visual</h2>
+<p>Sprites são imagens 2D usadas para representar personagens, objetos e cenários. Lumi usa <b>pixel art</b> em 32×32 pixels, com <i>Pixels Per Unit</i> igual a 32 (um bloco do cenário corresponde a uma unidade da Unity) e filtro <i>Point</i>, que mantém os pixels nítidos ao ampliar. Toda a arte do jogo é <b>original</b>: os sprites foram desenhados por código no script de editor <code>LumiBuilder</code>, que pinta pixel a pixel cada quadro do personagem, os inimigos, os blocos de cada região e os itens, e salva tudo como PNG no projeto.</p>
+<p>A paleta reforça a leitura do jogo: a Lumi é amarela e brilhante; inimigos são roxos e escuros, com olhos vermelhos; espinhos são cinza-claros; coletáveis brilham. Cada fase tem cores próprias — verde e marrom na floresta, roxo e turquesa nas cavernas, cinza-azulado na torre — sobre fundos noturnos com estrelas.</p>
+
+<h2>6.2 Tilemap</h2>
+<p>O chão de cada fase usa o sistema de <b>Tilemap</b> da Unity, que organiza blocos em uma grade. Há dois blocos por fase: um com grama/musgo, usado quando não há nada acima, e um de terra para o interior. A colisão usa <i>Tilemap Collider 2D</i> combinado com <i>Composite Collider 2D</i>, que funde os blocos em uma única forma e evita que o personagem "tropece" nas emendas entre eles.</p>
+
+<h2>6.3 Animações</h2>
+<p>As animações usam o sistema <b>Animator</b> da Unity. Cada animação é um <i>Animation Clip</i> que troca o sprite exibido ao longo do tempo, e o <i>Animator Controller</i> é uma máquina de estados que decide qual clipe tocar, com base em parâmetros atualizados pelo código.</p>
+
+<div class="tbl"><p class="tcap"><b>Tabela 5</b> – Estados de animação da Lumi</p>
+<table>
+  <tr><th>Estado</th><th>Quadros</th><th>Transição</th></tr>
+  <tr><td>Idle (parada)</td><td>2, respirando</td><td>Speed &lt; 0,1</td></tr>
+  <tr><td>Walk (andar)</td><td>4, 10 fps</td><td>Speed &gt; 0,1</td></tr>
+  <tr><td>Run (correr)</td><td>4, 16 fps</td><td>Speed &gt; 6,2</td></tr>
+  <tr><td>Jump (pulo)</td><td>1, braços para cima</td><td>No ar e VerticalSpeed &gt; 0,5</td></tr>
+  <tr><td>Fall (queda)</td><td>1, olhando para baixo</td><td>No ar e VerticalSpeed &lt; −1,5</td></tr>
+  <tr><td>Climb (escalar)</td><td>2, braços alternados</td><td>IsClimbing; a velocidade da animação segue o movimento</td></tr>
+  <tr><td>Hurt (dano)</td><td>1, olhos em "X"</td><td>Gatilho Hurt</td></tr>
+</table></div>
+<p class="src">Fonte: elaborado pelo autor (2026).</p>
+
+<p>Um detalhe importante é o estado de escalada: o parâmetro <code>ClimbSpeed</code> controla a velocidade da animação, de modo que, quando o jogador para na escada, a animação também para. A sombra tem animação de andar (2 quadros) e de derrota (sprite achatado), e o morcego bate as asas em 2 quadros. Os parâmetros são atualizados a cada quadro pelo <code>PlayerController</code>:</p>
+<pre>anim.SetFloat(SpeedHash, Mathf.Abs(v.x));
+anim.SetFloat(VerticalSpeedHash, v.y);
+anim.SetBool(GroundedHash, isGrounded);
+anim.SetBool(ClimbingHash, isClimbing);
+anim.SetFloat(ClimbSpeedHash, isClimbing ? Mathf.Abs(inputY) + Mathf.Abs(inputX) : 1f);</pre>
+
+<h2>6.4 Partículas e prefabs</h2>
+<p>Efeitos como a coleta de fagulhas, a derrota de inimigos e a poeira do pulo usam o <i>Particle System</i>. Os efeitos de coleta são <b>prefabs</b> — objetos pré-configurados que podem ser instanciados várias vezes — e se destroem sozinhos ao terminar (<i>Stop Action: Destroy</i>). O objeto <code>_Managers</code>, com o GameManager e o AudioManager, também é um prefab presente em todas as cenas.</p>
+</div>
+
+<!-- ===================== 7 C# ===================== -->
+<div class="chapter">
+<h1>7 Lógica de programação em C# e game loop</h1>
+
+<h2>7.1 O game loop da Unity</h2>
+<p>Todo jogo funciona em um laço contínuo — o <b>game loop</b> — que, a cada quadro, lê a entrada do jogador, atualiza o estado do mundo e desenha a imagem (NYSTROM, 2014). Na Unity, esse laço é exposto por métodos que o motor chama automaticamente em cada <i>MonoBehaviour</i>. Lumi usa cada um para uma função específica:</p>
+<div class="tbl"><p class="tcap"><b>Tabela 6</b> – Uso dos métodos do ciclo de vida</p>
+<table>
+  <tr><th style="width:22%">Método</th><th>Quando roda</th><th>Uso em Lumi</th></tr>
+  <tr><td><code>Awake</code></td><td>Ao criar o objeto</td><td>Pegar componentes; configurar singletons</td></tr>
+  <tr><td><code>Start</code></td><td>Antes do primeiro quadro</td><td>Guardar o início da fase; ligar o HUD ao GameManager</td></tr>
+  <tr><td><code>Update</code></td><td>Todo quadro</td><td>Ler teclado, detectar chão, contadores de <i>coyote time</i> e <i>buffer</i>, animações</td></tr>
+  <tr><td><code>FixedUpdate</code></td><td>Em passos fixos de física</td><td>Aplicar velocidade ao Rigidbody2D, gravidade, plataformas e inimigos</td></tr>
+  <tr><td><code>LateUpdate</code></td><td>Depois de todos os Updates</td><td>Mover a câmera, depois que o personagem já se moveu</td></tr>
+</table></div>
+<p class="src">Fonte: elaborado pelo autor (2026), com base em Unity Technologies (2025).</p>
+<p>Separar a leitura da entrada (<code>Update</code>) da aplicação da física (<code>FixedUpdate</code>) é essencial: o <code>Update</code> roda na taxa de quadros da tela, que varia, enquanto a física precisa de passos constantes para ser estável. Já a câmera em <code>LateUpdate</code> evita tremidas, pois ela sempre se move depois do personagem.</p>
+
+<h2>7.2 Movimento e pulo</h2>
+<p>O movimento horizontal não muda a velocidade de uma vez; ele se aproxima da velocidade desejada com <code>Mathf.MoveTowards</code>, o que cria aceleração e desaceleração:</p>
+<pre>float targetSpeed = inputX * (runHeld ? runSpeed : walkSpeed);
+float rate = Mathf.Abs(targetSpeed) &gt; 0.01f ? acceleration : deceleration;
+velocity.x = Mathf.MoveTowards(velocity.x, targetSpeed, rate * Time.fixedDeltaTime);
+
+// Cai mais rápido do que sobe: o pulo fica mais "firme"
+rb.gravityScale = velocity.y &lt; 0f ? defaultGravity * fallGravityMultiplier : defaultGravity;</pre>
+<p>O <i>coyote time</i> e o <i>jump buffer</i> são dois contadores de tempo. O pulo acontece quando os dois estão ativos ao mesmo tempo — ou seja, o jogador apertou o botão recentemente e esteve no chão recentemente:</p>
+<pre>coyoteCounter = isGrounded ? coyoteTime : coyoteCounter - Time.deltaTime;
+if (Input.GetButtonDown("Jump")) jumpBufferCounter = jumpBufferTime;
+
+if (jumpBufferCounter &gt; 0f &amp;&amp; (coyoteCounter &gt; 0f || isClimbing))
+    Jump(jumpForce);
+
+// Pulo variável: soltar o botão corta a subida
+if (Input.GetButtonUp("Jump") &amp;&amp; rb.linearVelocity.y &gt; 0f)
+    rb.linearVelocity = new Vector2(v.x, v.y * jumpCutMultiplier);</pre>
+
+<h2>7.3 Padrões de arquitetura</h2>
+<p><b>Singleton.</b> O <code>GameManager</code> (vidas, pontos, fagulhas, checkpoint e troca de fases) e o <code>AudioManager</code> (música e efeitos) existem em uma única instância, acessível por <code>GameManager.Instance</code>. Eles usam <code>DontDestroyOnLoad</code> para sobreviver à troca de cenas, guardando o estado entre as fases. Como o prefab está em todas as cenas, cópias extras se destroem sozinhas, o que permite testar qualquer fase diretamente.</p>
+<p><b>Observer (eventos).</b> O HUD não verifica a pontuação a cada quadro. O <code>GameManager</code> expõe o evento <code>OnStatsChanged</code>, e o <code>HUDController</code> se inscreve nele. Quando algo muda, o HUD é avisado e atualiza só o necessário — o que reduz acoplamento e processamento.</p>
+<pre>public event Action OnStatsChanged;
+
+public void AddCoins(int amount)
+{
+    Coins += amount;
+    Score += amount * 10;
+    OnStatsChanged?.Invoke();   // o HUD é avisado e se atualiza
+}</pre>
+<p><b>Componentes.</b> Cada comportamento é um script pequeno e reutilizável: <code>Hazard</code> em qualquer objeto o torna perigoso; <code>Ladder</code> torna uma área escalável; <code>Collectible</code> serve para três tipos de item com um campo de tipo. Essa composição é o modelo central da Unity.</p>
+
+<h2>7.4 Física e colisões</h2>
+<p>Personagens e inimigos usam <code>Rigidbody2D</code> dinâmico com rotação travada; plataformas móveis e morcegos usam corpo cinemático. O chão é detectado com <code>Physics2D.OverlapCircle</code> nos pés da Lumi, limitado à camada <i>Ground</i>. Os inimigos usam <code>Physics2D.Raycast</code> para "enxergar" paredes e beiradas e virar antes de cair. O pisão é identificado pela normal do contato: se ela aponta para baixo (a Lumi está por cima) e a Lumi está caindo, o inimigo é derrotado; caso contrário, a Lumi leva dano. Um material físico sem atrito evita que o personagem grude nas paredes.</p>
+
+<h2>7.5 Corrotinas</h2>
+<p>Ações que duram vários quadros usam corrotinas (<code>IEnumerator</code> com <code>yield</code>). Por exemplo: o piscar da invencibilidade, a espera antes de trocar de fase, o "pulinho" dos números do HUD e a sequência final do farol, em que a luz cresce, o céu muda de cor e as estrelas desaparecem ao longo de 5,5 segundos.</p>
+
+<figure>
+  <img src="../Screenshots/Final_luz_do_farol.png" style="width:48%; display:inline-block">
+  <img src="../Screenshots/Final_amanhecer.png" style="width:48%; display:inline-block">
+  <figcaption><b>Figura 6</b> – Sequência final: a luz nasce no farol (esquerda) e o céu amanhece (direita)</figcaption>
+</figure>
+<p class="src">Fonte: elaborado pelo autor (2026).</p>
+
+<h2>7.6 Câmera</h2>
+<p>A câmera segue a Lumi com <code>Vector3.SmoothDamp</code>, olha 1,5 unidade à frente na direção do movimento (para o jogador ver o que vem) e respeita os limites da fase, sem mostrar áreas vazias. Uma tremida curta (<code>CameraShake</code>) é aplicada ao levar dano.</p>
+</div>
+
+<!-- ===================== 8 ÁUDIO ===================== -->
+<div class="chapter">
+<h1>8 Áudio e efeitos sonoros</h1>
+
+<p>O áudio cumpre duas funções em jogos: <b>feedback</b>, confirmando ações e eventos, e <b>atmosfera</b>, reforçando o clima de cada lugar (COLLINS, 2008). Em um jogo de plataforma, o som também ajuda no ritmo: o jogador "escuta" o próprio pulo e a coleta, e isso torna a ação mais satisfatória.</p>
+
+<h2>8.1 Organização</h2>
+<p>Todo o áudio passa pelo <code>AudioManager</code>, que tem duas fontes de áudio: uma para a música, em loop, e outra para os efeitos. Qualquer script toca um som com uma linha, sem precisar conhecer onde está a fonte:</p>
+<pre>AudioManager.Instance?.PlaySFX(jumpSound);</pre>
+<p>Para que sons repetidos não fiquem cansativos, cada efeito é tocado com uma pequena variação aleatória de tom (±8%). A música só reinicia se a faixa mudar, e cada cena define a sua por um componente <code>LevelMusic</code>. Durante a pausa, todo o áudio é suspenso.</p>
+
+<h2>8.2 Produção dos sons</h2>
+<p>Todos os sons do jogo são <b>originais</b>, sintetizados por código em estilo 8 bits, com ondas quadrada, triangular, senoidal e ruído, gravados como arquivos WAV de 22 kHz. Os efeitos usam variação de frequência para transmitir significado: o pulo sobe de tom, o dano e a queda descem, e as recompensas usam arpejos ascendentes, que soam positivos.</p>
+
+<div class="tbl"><p class="tcap"><b>Tabela 7</b> – Músicas</p>
+<table>
+  <tr><th>Cena</th><th>Andamento</th><th>Caráter</th></tr>
+  <tr><td>Menu e telas finais</td><td>84 BPM</td><td>Calmo, onda senoidal</td></tr>
+  <tr><td>Floresta Adormecida</td><td>120 BPM</td><td>Tom maior, animado</td></tr>
+  <tr><td>Cavernas de Cristal</td><td>96 BPM</td><td>Tom menor, misterioso</td></tr>
+  <tr><td>Torre do Farol</td><td>132 BPM</td><td>Mais rápido, tenso</td></tr>
+</table></div>
+<p class="src">Fonte: elaborado pelo autor (2026).</p>
+<p>Cada música combina um baixo marcando os tempos, um arpejo em colcheias e uma melodia simples sobre uma sequência de quatro acordes, tocada em loop. A fase final tem o andamento mais rápido, acompanhando o aumento da dificuldade, e a vitória volta ao tema calmo do menu, fechando o ciclo.</p>
+</div>
+
+<!-- ===================== 9 TEORIA x PRÁTICA ===================== -->
+<div class="chapter">
+<h1>9 Conexão entre teoria e prática</h1>
+
+<p>A tabela a seguir resume como cada conceito estudado se transformou em uma decisão concreta no jogo.</p>
+<div class="tbl"><p class="tcap"><b>Tabela 8</b> – Conceitos aplicados</p>
+<table>
+  <tr><th style="width:28%">Conceito</th><th>Aplicação em Lumi</th></tr>
+  <tr><td><i>Game feel</i> e controle responsivo</td><td>Aceleração curta, <i>coyote time</i>, <i>jump buffer</i>, pulo variável e queda mais rápida.</td></tr>
+  <tr><td>Ensinar pelo design de níveis</td><td>Cada fase introduz uma habilidade (pular, escalar, correr) em local seguro e depois a exige; dicas curtas no cenário.</td></tr>
+  <tr><td>Medição do personagem</td><td>Altura (2,9 blocos) e alcance do pulo (3,8 andando, 6,5 correndo) definiram as medidas das plataformas e buracos.</td></tr>
+  <tr><td>Tolerância ao erro</td><td>Vidas, checkpoints, invencibilidade temporária e vida extra a cada 50 fagulhas.</td></tr>
+  <tr><td>Linguagem visual</td><td>Personagem luminoso, inimigos escuros, chão com borda clara, perigos pontiagudos, itens brilhantes.</td></tr>
+  <tr><td>Feedback</td><td>Toda ação tem resposta visual e sonora (Tabela 4).</td></tr>
+  <tr><td>Game loop</td><td>Entrada em <code>Update</code>, física em <code>FixedUpdate</code>, câmera em <code>LateUpdate</code>.</td></tr>
+  <tr><td>Padrões de projeto</td><td>Singleton para estado global; Observer para o HUD; componentes pequenos e reutilizáveis.</td></tr>
+  <tr><td>Narrativa ambiental</td><td>A luz como tema: coletáveis de luz, inimigos de sombra e o amanhecer como recompensa final.</td></tr>
+</table></div>
+<p class="src">Fonte: elaborado pelo autor (2026).</p>
+
+<h2>9.1 Desafios técnicos</h2>
+<p>Alguns problemas encontrados durante o desenvolvimento mostraram, na prática, a importância desses conceitos:</p>
+<ul>
+  <li><b>Plataformas fora de alcance:</b> as primeiras versões dos mapas tinham plataformas 3 blocos acima do chão, impossíveis de alcançar. O cálculo da altura do pulo (seção 4.1) resolveu o problema e passou a guiar todo o design.</li>
+  <li><b>Renascimento no lugar errado:</b> ao cair antes de tocar em um checkpoint, a Lumi "renascia" dentro do buraco e continuava caindo. A correção foi guardar a posição inicial da fase e usá-la como ponto de retorno padrão, além de criar um limite de altura como segurança extra.</li>
+  <li><b>Plataformas móveis:</b> prender o personagem à plataforma como "filho" não funciona bem com corpos físicos. A solução foi a plataforma informar sua velocidade, e o personagem calcular seu movimento relativo a ela.</li>
+  <li><b>Publicação na web:</b> a versão para navegador exigiu ajustes, como esconder o botão "Sair" e configurar a hospedagem para servir os arquivos corretos.</li>
+</ul>
+</div>
+
+<!-- ===================== 10 CONCLUSÃO ===================== -->
+<div class="chapter">
+<h1>10 Conclusão</h1>
+
+<p>O desenvolvimento de Lumi permitiu aplicar, de forma integrada, os principais conceitos da disciplina: a física e o controle de um personagem de plataforma, o design de níveis com progressão de dificuldade, a construção de interface e feedback, o uso de sprites, tilemaps, animações e partículas na Unity, a organização do código em C# segundo o ciclo de vida da engine e padrões de projeto, e o uso do áudio para dar ritmo e atmosfera.</p>
+
+<p>O resultado é um jogo completo, com três fases, dois tipos de inimigo, três coletáveis, menus, pausa, fim de jogo e um final animado, disponível para Windows e para navegador. A principal lição foi que a qualidade de um jogo de plataforma está nos detalhes: alguns décimos de segundo de tolerância no pulo, um som de coleta ou um checkpoint bem posicionado mudam completamente a experiência do jogador.</p>
+
+<p>Como próximos passos, o projeto pode receber novas fases, um chefe final, mais tipos de inimigo, suporte a controles de videogame e ajustes de equilíbrio a partir de testes com outros jogadores.</p>
+</div>
+
+<!-- ===================== REFERÊNCIAS ===================== -->
+<div class="chapter refs">
+<h1 style="text-align:center">Referências</h1>
+
+<p>COLLINS, Karen. <b>Game Sound</b>: an introduction to the history, theory, and practice of video game music and sound design. Cambridge: MIT Press, 2008.</p>
+
+<p>NYSTROM, Robert. <b>Game Programming Patterns</b>. [S.l.]: Genever Benning, 2014. Disponível em: https://gameprogrammingpatterns.com. Acesso em: 13 dez. 2026.</p>
+
+<p>ROGERS, Scott. <b>Level Up!</b>: the guide to great video game design. 2. ed. Chichester: Wiley, 2014.</p>
+
+<p>SCHELL, Jesse. <b>A Arte de Game Design</b>: o livro original. Rio de Janeiro: Elsevier, 2011.</p>
+
+<p>SWINK, Steve. <b>Game Feel</b>: a game designer's guide to virtual sensation. Burlington: Morgan Kaufmann, 2009.</p>
+
+<p>UNITY TECHNOLOGIES. <b>Unity Manual</b>: order of execution for event functions. 2025. Disponível em: https://docs.unity3d.com/Manual/execution-order.html. Acesso em: 13 dez. 2026.</p>
+
+<p>UNITY TECHNOLOGIES. <b>Unity Manual</b>: 2D game development. 2025. Disponível em: https://docs.unity3d.com/Manual/Unity2D.html. Acesso em: 13 dez. 2026.</p>
+
+<p>UNITY TECHNOLOGIES. <b>Unity Learn</b>: get started. 2025. Disponível em: https://unity.com/pt/learn/get-started. Acesso em: 13 dez. 2026.</p>
+</div>
+
+</body>
+</html>

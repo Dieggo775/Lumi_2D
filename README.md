@@ -2,7 +2,7 @@
 
 Jogo de plataforma 2D feito na **Unity 6** com **C#**, para a disciplina de Game Development.
 
-### 🎮 [Jogar no navegador](https://lumi-2d-tau.vercel.app)
+### 🎮 [Jogar no navegador](https://lumi-2d-tau.vercel.app) · 📄 [Relatório teórico (PDF)](Relatorio/Relatorio_Lumi.pdf)
 
 ![Menu do jogo](Screenshots/Menu.png)
 
@@ -39,9 +39,18 @@ As fases ficam mais difíceis aos poucos. Cada uma ensina uma habilidade nova e 
 | **2. Cavernas de Cristal** | Escalar e correr | Parede alta com escada, buraco que só se vence correndo, plataforma móvel sobre um fosso |
 | **3. Torre do Farol** | Tudo junto | Fosso de espinhos com plataforma móvel, morcegos voando, escalada da torre, passarela alta com inimigo |
 
+![Jogando a Fase 1](Screenshots/Gameplay_Fase1_pulo.jpg)
+
 ![Fase 1](Screenshots/Level1.png)
 ![Fase 2](Screenshots/Level2.png)
 ![Fase 3](Screenshots/Level3.png)
+
+### Final do jogo
+Ao reacender o último farol, Lumi comemora pulando, a luz se espalha a partir do farol e o céu amanhece.
+
+![Luz saindo do farol](Screenshots/Final_luz_do_farol.png)
+![Céu amanhecendo](Screenshots/Final_amanhecer.png)
+![Tela de vitória](Screenshots/Tela_vitoria.png)
 
 ## Mecânicas implementadas
 
@@ -104,7 +113,7 @@ Para gerar o executável: **File → Build Profiles → Windows → Build**.
 
 ## Créditos
 
-- **Programação, design de fases e arte:** Dieggo775
+- **Programação, design de fases e arte:** Diego do Monte Araujo (Dieggo775)
 - **Sprites, efeitos sonoros e músicas:** gerados por código no próprio projeto (`LumiBuilder.cs`)
 - **Fonte:** Liberation Sans (licença SIL Open Font License), incluída no TextMesh Pro
 - **Engine:** Unity 6
